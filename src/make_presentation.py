@@ -39,7 +39,7 @@ def slide(title, lines=None, img=None, img_w=8.5):
                 pic.width = int(pic.width * k); pic.height = int(pic.height * k)
 
 slide("Итоговый проект: Big Data пайплайн на DocILE",
-      ["Пономарёв Андрей, 2026",
+      ["Пономарёв Андрей, группа РИМ-250922к, 2026",
        "Дисциплина «Автоматизация машинного обучения-2»",
        "",
        "Spark · MLlib · ClickHouse · Yandex Object Storage · DataSphere"])

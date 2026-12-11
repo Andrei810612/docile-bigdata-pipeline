@@ -43,7 +43,7 @@ t.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = t.add_run("Итоговый проект по дисциплине\n«Автоматизация машинного обучения-2»\n\n"
               "Распределённый пайплайн извлечения, структурирования и связывания\n"
               "данных документов DocILE (Spark, MLlib, ClickHouse, Object Storage)\n\n"
-              "Выполнил: Пономарёв Андрей\n2026 г.")
+              "Выполнил: Пономарёв Андрей, группа РИМ-250922к\n2026 г.")
 r.bold = True
 r.font.size = Pt(16)
 doc.add_page_break()
@@ -167,8 +167,9 @@ bullets([
     "GitHub (код, README): https://github.com/Andrei810612/docile-bigdata-pipeline",
     "Бакет Object Storage: docile-ponomarev-andrey-artifacts (каталог ponomarev-andrey, "
     "облако urfu-ml-automation-2026)",
-    "Проект DataSphere: см. README (ноутбук datasphere/DocILE_pipeline_Ponomarev.ipynb)",
-    "Папка на Яндекс.Диске: «Проект_№ группы» (ссылка в README)",
+    "Проект DataSphere: ponomarev-andrey-docile-bigdata-pipeline (сообщество "
+    "urfu-ml-automation; ноутбук datasphere/DocILE_pipeline_Ponomarev.ipynb)",
+    "Папка на Яндекс.Диске: «Проект_РИМ-250922к» (ссылка добавляется перед сдачей)",
 ])
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

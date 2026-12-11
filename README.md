@@ -2,6 +2,17 @@
 
 **Проект по дисциплине «Автоматизация машинного обучения-2»**
 
+Выполнил: Пономарёв Андрей, группа РИМ-250922к
+
+Проект в DataSphere: `ponomarev-andrey-docile-bigdata-pipeline`
+(сообщество urfu-ml-automation, ноутбук `datasphere/DocILE_pipeline_Ponomarev.ipynb`)
+
+Бакет Object Storage: `docile-ponomarev-andrey-artifacts` (каталог
+`ponomarev-andrey`, облако `urfu-ml-automation-2026`)
+
+Отчёт и презентация: папка «Проект_РИМ-250922к» на Яндекс.Диске
+(ссылка добавляется перед сдачей)
+
 Тема: распределённый пайплайн извлечения, структурирования и связывания данных
 деловых документов (датасет DocILE, Apache Spark `local[*]`, ClickHouse).
 
