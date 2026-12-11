@@ -6,6 +6,7 @@
 
 Проект в DataSphere: `ponomarev-andrey-docile-bigdata-pipeline`
 (сообщество urfu-ml-automation, ноутбук `datasphere/DocILE_pipeline_Ponomarev.ipynb`)
+https://datasphere.yandex.cloud/communities/bt1t9eoomes31pn7ntr8/projects/bt1upvq6d11drbtltq9
 
 Бакет Object Storage: `docile-ponomarev-andrey-artifacts` (каталог
 `ponomarev-andrey`, облако `urfu-ml-automation-2026`)
