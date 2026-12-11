@@ -12,3 +12,9 @@ __pycache__/
 secrets*.json
 key.json
 *.log
+
+# личные материалы, не для публикации
+ПОСОБИЕ_по_проекту.md
+docs/ПОСОБИЕ_по_проекту.docx
+Auto-WEKA перевод не полностью.docx
+Статья на английском Auto-WEKA.pdf
