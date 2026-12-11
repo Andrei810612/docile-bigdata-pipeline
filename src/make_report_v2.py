@@ -160,7 +160,7 @@ bullets([
     "GitHub: https://github.com/Andrei810612/docile-bigdata-pipeline",
     "DataSphere: https://datasphere.yandex.cloud/communities/bt1t9eoomes31pn7ntr8/projects/bt1upvq6d11drbtltq9",
     "Бакет Object Storage: docile-ponomarev-andrey-artifacts",
-    "Яндекс.Диск: папка «Проект_РИМ-250922к» (ссылка прикладывается)",
+    "Яндекс.Диск: папка «Проект_РИМ-250922к» — https://disk.yandex.ru/d/p3_SooWCjZMQMA",
 ])
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

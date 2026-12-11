@@ -11,8 +11,8 @@ https://datasphere.yandex.cloud/communities/bt1t9eoomes31pn7ntr8/projects/bt1upv
 Бакет Object Storage: `docile-ponomarev-andrey-artifacts` (каталог
 `ponomarev-andrey`, облако `urfu-ml-automation-2026`)
 
-Отчёт и презентация: папка «Проект_РИМ-250922к» на Яндекс.Диске
-(ссылка добавляется перед сдачей)
+Отчёт и презентация: папка «Проект_РИМ-250922к» на Яндекс.Диске —
+https://disk.yandex.ru/d/p3_SooWCjZMQMA
 
 Тема: распределённый пайплайн извлечения, структурирования и связывания данных
 деловых документов (датасет DocILE, Apache Spark `local[*]`, ClickHouse).
