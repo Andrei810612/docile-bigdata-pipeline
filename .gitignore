@@ -1,6 +1,7 @@
 # Данные и артефакты — в репозиторий не коммитим
 data/
 artifacts/
+spark-events/
 .venv/
 __pycache__/
 *.pyc
@@ -10,3 +11,4 @@ __pycache__/
 *.token
 secrets*.json
 key.json
+*.log

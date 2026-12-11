@@ -8,7 +8,7 @@ DDL = """
 CREATE TABLE IF NOT EXISTS docile.doc_summary (
     docid String, subset LowCardinality(String), cluster_id Nullable(Int64),
     max_page UInt16, n_words UInt32
-) ENGINE = MergeTree ORDER BY (subset, cluster_id);
+) ENGINE = MergeTree ORDER BY (subset, cluster_id) SETTINGS allow_nullable_key = 1;
 CREATE TABLE IF NOT EXISTS docile.doc_links (
     a String, b String, similarity Float32, correct UInt8
 ) ENGINE = MergeTree ORDER BY (a, b);
@@ -21,6 +21,8 @@ def main():
     for q in DDL.split(";"):
         if q.strip():
             c.execute(q)
+    c.execute("TRUNCATE TABLE docile.doc_summary")
+    c.execute("TRUNCATE TABLE docile.doc_links")
     t = pq.read_table("artifacts/doc_summary.parquet").to_pandas()
     c.execute("INSERT INTO docile.doc_summary VALUES",
               t[["docid", "subset", "cluster_id", "max_page", "n_words"]].to_dict("records"))

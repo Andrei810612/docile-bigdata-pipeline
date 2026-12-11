@@ -48,4 +48,8 @@ def spark_session(name):
             .config("spark.driver.memory", DRIVER_MEM)
             .config("spark.sql.shuffle.partitions", SSHUFFLE)
             .config("spark.sql.parquet.compression.codec", "snappy")
+            .config("spark.eventLog.enabled", "true")      # история для DAG-скриншотов
+            .config("spark.eventLog.dir", "spark-events")
+            .config("spark.driver.host", "127.0.0.1")      # стабильный loopback для broadcast/UDF на Windows
+            .config("spark.local.dir", os.environ.get("SPARK_LOCAL_DIR", "C:/spark-tmp"))
             .getOrCreate())

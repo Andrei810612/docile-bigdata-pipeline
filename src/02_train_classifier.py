@@ -42,27 +42,37 @@ def main():
     spark = spark_session("docile-ml")
     df = spark.read.parquet(PARQUET_DIR).filter(F.col("subset") != "unlabeled")
 
-    gt = load_gt()
-    bc = spark.sparkContext.broadcast(gt)
+    # GT-поля как маленькая таблица -> broadcast hash join вместо Python UDF:
+    # слово получает метку поля с максимальным IoU > 0.3, иначе 'background'
+    from pyspark.sql.types import StructType, StructField, StringType, DoubleType, IntegerType
+    GT_SCHEMA = StructType([
+        StructField("g_docid", StringType()), StructField("g_page", IntegerType()),
+        StructField("gx0", DoubleType()), StructField("gy0", DoubleType()),
+        StructField("gx1", DoubleType()), StructField("gy1", DoubleType()),
+        StructField("fieldtype", StringType()),
+    ])
+    gt_rows = [(d, p, x0, y0, x1, y1, ft) for d, rows in load_gt().items()
+               for (p, x0, y0, x1, y1, ft) in rows]
+    gt_df = spark.createDataFrame(gt_rows, GT_SCHEMA)
 
-    def label(docid, page, x0, y0, x1, y1):
-        best, best_iou = "background", 0.3
-        for (gp, gx0, gy0, gx1, gy1, ft) in bc.value.get(docid or "", []):
-            if gp != page:
-                continue
-            ix0, iy0 = max(x0, gx0), max(y0, gy0)
-            ix1, iy1 = min(x1, gx1), min(y1, gy1)
-            iw, ih = max(0.0, ix1 - ix0), max(0.0, iy1 - iy0)
-            inter = iw * ih
-            uw = (x1 - x0) * (y1 - y0) + (gx1 - gx0) * (gy1 - gy0) - inter
-            iou = inter / uw if uw > 0 else 0.0
-            if iou > best_iou:
-                best, best_iou = ft, iou
-        return best
+    j = df.join(F.broadcast(gt_df),
+                (df["docid"] == gt_df["g_docid"]) & (df["page"] == gt_df["g_page"]))
+    iw = F.greatest(F.lit(0.0), F.least("x1", "gx1") - F.greatest("x0", "gx0"))
+    ih = F.greatest(F.lit(0.0), F.least("y1", "gy1") - F.greatest("y0", "gy0"))
+    inter = iw * ih
+    union = ((F.col("x1") - F.col("x0")) * (F.col("y1") - F.col("y0"))
+             + (F.col("gx1") - F.col("gx0")) * (F.col("gy1") - F.col("gy0")) - inter)
+    j = j.withColumn("iou", F.when(union > 0, inter / union).otherwise(0.0))
 
-    from pyspark.sql.types import StringType
-    label_udf = F.udf(label, StringType())
-    df = df.withColumn("label", label_udf("docid", "page", "x0", "y0", "x1", "y1"))
+    from pyspark.sql.window import Window
+    wnd = Window.partitionBy("docid", "page", "word_idx").orderBy(F.desc("iou"))
+    best = (j.filter(F.col("iou") > 0.3)
+             .withColumn("rn", F.row_number().over(wnd))
+             .filter("rn == 1")
+             .select("docid", "page", "word_idx", F.col("fieldtype").alias("hit")))
+    df = (df.join(best, ["docid", "page", "word_idx"], "left")
+            .withColumn("label", F.coalesce("hit", F.lit("background")))
+            .drop("hit"))
     df = df.filter(F.col("text").isNotNull()).withColumn(
         "txt", F.lower(F.regexp_replace(F.col("text"), r"\s+", " ")))
 

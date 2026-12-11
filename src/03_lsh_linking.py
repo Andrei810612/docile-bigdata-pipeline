@@ -21,11 +21,17 @@ def main():
     ngram = NGram(n=3, inputCol="tok", outputCol="shingles")
     tf = HashingTF(inputCol="shingles", outputCol="vec", numFeatures=1 << 18)
     lsh = MinHashLSH(inputCol="vec", outputCol="hashes", numHashTables=5)
+    # MinHashLSH падает на пустых векторах (SPARK-40568): отсекаем документы
+    # с < 3 токенами — для них не строится ни одного 3-шингла
     vdf = tf.transform(ngram.transform(tok.transform(docs)))
+    vdf = vdf.filter(F.size("tok") >= 3)
+    print("документов с шинглами:", vdf.count())
     m = lsh.fit(vdf)
+    # в джойн оставляем только нужное: текст документа не таскаем через shuffle
+    mh = m.transform(vdf).select("docid", "cluster_id", "vec", "hashes")
 
     threshold = float(os.environ.get("JACCARD", "0.5"))
-    pairs = (m.approxSimilarityJoin(vdf, vdf, threshold, "jaccard")
+    pairs = (m.approxSimilarityJoin(mh, mh, threshold, "jaccard")
                .filter(F.col("datasetA.docid") < F.col("datasetB.docid"))
                .select(F.col("datasetA.docid").alias("a"),
                        F.col("datasetB.docid").alias("b"),
