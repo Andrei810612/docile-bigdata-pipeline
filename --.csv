@@ -1,0 +1,6 @@
+"Файл","Что делает","Раздел рубрики"
+"src/00_inspect.py","Печатает реальную структуру dataset.json, ocr.json, annotations.json — запускаете первым","подготовка"
+"src/01_etl_ocr_to_parquet.py","Spark local[*]: OCR-JSON → типизированный parquet со snappy, производные признаки, кеширование, партиционирование по поднабору","обработка данных, 25 баллов"
+"src/02_train_classifier.py","Разметка слов полями KILE по IoU с GT-боксами → TF-IDF + геопризнаки → логистическая регрессия MLlib + CrossValidator (F1, accuracy, сохранение модели в artifacts/)","обучение модели, 20 баллов"
+"src/03_lsh_linking.py","MinHashLSH по 3-шинглам текста → approxSimilarityJoin → precision/recall против cluster_id","связывание, часть ML-секции"
+"src/04_load_clickhouse.py + compose-файл","DDL MergeTree-таблиц и загрузка витрин doc_summary и doc_links в одноузловый ClickHouse","хранение данных, 15 баллов"

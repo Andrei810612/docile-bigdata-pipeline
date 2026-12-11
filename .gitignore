@@ -1,0 +1,12 @@
+# Данные и артефакты — в репозиторий не коммитим
+data/
+artifacts/
+.venv/
+__pycache__/
+*.pyc
+
+# Секреты (токен DocILE, ключи Yandex Cloud) — ТЗ: за токены в коде снижают оценку
+.env
+*.token
+secrets*.json
+key.json
